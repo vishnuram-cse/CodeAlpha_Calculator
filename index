@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculator — CodeAlpha</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .calculator {
+      background: #1e1e2e;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+      width: 320px;
+    }
+
+    .brand {
+      text-align: center;
+      color: #6c63ff;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      opacity: 0.7;
+    }
+
+    .display {
+      background: #12121f;
+      border-radius: 16px;
+      padding: 20px 20px 12px;
+      margin-bottom: 20px;
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-end;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .expression {
+      color: #555577;
+      font-size: 14px;
+      min-height: 20px;
+      margin-bottom: 6px;
+      word-break: break-all;
+      text-align: right;
+    }
+
+    .result {
+      color: #e2e2ff;
+      font-size: 36px;
+      font-weight: 300;
+      word-break: break-all;
+      text-align: right;
+      line-height: 1.2;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 18px 10px;
+      font-size: 18px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.1s, box-shadow 0.1s;
+      outline: none;
+    }
+
+    button:active {
+      transform: scale(0.93);
+    }
+
+    /* Number buttons */
+    .btn-num {
+      background: #2a2a3e;
+      color: #e2e2ff;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .btn-num:hover {
+      background: #33334d;
+    }
+
+    /* Operator buttons */
+    .btn-op {
+      background: #3d3580;
+      color: #c8c2ff;
+      border: 1px solid rgba(108,99,255,0.3);
+    }
+    .btn-op:hover {
+      background: #4a40a0;
+    }
+
+    /* Clear button */
+    .btn-clear {
+      background: #5c1a1a;
+      color: #ff8080;
+      border: 1px solid rgba(255,80,80,0.2);
+    }
+    .btn-clear:hover {
+      background: #7a2222;
+    }
+
+    /* Equals button */
+    .btn-eq {
+      background: linear-gradient(135deg, #6c63ff, #a855f7);
+      color: #fff;
+      font-size: 22px;
+      box-shadow: 0 4px 20px rgba(108,99,255,0.4);
+    }
+    .btn-eq:hover {
+      opacity: 0.9;
+      box-shadow: 0 6px 24px rgba(108,99,255,0.6);
+    }
+
+    /* Backspace */
+    .btn-back {
+      background: #2a2a3e;
+      color: #ff8080;
+      border: 1px solid rgba(255,80,80,0.15);
+    }
+
+    /* Zero spans 2 columns */
+    .btn-zero {
+      grid-column: span 2;
+    }
+
+    .keyboard-hint {
+      text-align: center;
+      color: #333355;
+      font-size: 10px;
+      margin-top: 16px;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="calculator">
+  <div class="brand">CodeAlpha Calculator</div>
+
+  <div class="display">
+    <div class="expression" id="expression"></div>
+    <div class="result" id="result">0</div>
+  </div>
+
+  <div class="buttons">
+    <!-- Row 1 -->
+    <button class="btn-clear" onclick="clearAll()">AC</button>
+    <button class="btn-back" onclick="backspace()">⌫</button>
+    <button class="btn-op" onclick="inputChar('%')">%</button>
+    <button class="btn-op" onclick="inputChar('/')">÷</button>
+
+    <!-- Row 2 -->
+    <button class="btn-num" onclick="inputChar('7')">7</button>
+    <button class="btn-num" onclick="inputChar('8')">8</button>
+    <button class="btn-num" onclick="inputChar('9')">9</button>
+    <button class="btn-op" onclick="inputChar('*')">×</button>
+
+    <!-- Row 3 -->
+    <button class="btn-num" onclick="inputChar('4')">4</button>
+    <button class="btn-num" onclick="inputChar('5')">5</button>
+    <button class="btn-num" onclick="inputChar('6')">6</button>
+    <button class="btn-op" onclick="inputChar('-')">−</button>
+
+    <!-- Row 4 -->
+    <button class="btn-num" onclick="inputChar('1')">1</button>
+    <button class="btn-num" onclick="inputChar('2')">2</button>
+    <button class="btn-num" onclick="inputChar('3')">3</button>
+    <button class="btn-op" onclick="inputChar('+')">+</button>
+
+    <!-- Row 5 -->
+    <button class="btn-num btn-zero" onclick="inputChar('0')">0</button>
+    <button class="btn-num" onclick="inputChar('.')">.</button>
+    <button class="btn-eq" onclick="calculate()">=</button>
+  </div>
+
+  <div class="keyboard-hint">keyboard supported</div>
+</div>
+
+<script>
+  let current = '';
+  let lastWasResult = false;
+
+  const resultEl = document.getElementById('result');
+  const expressionEl = document.getElementById('expression');
+
+  function updateDisplay(val) {
+    resultEl.textContent = val || '0';
+  }
+
+  function inputChar(ch) {
+    // If last action was = and user types a number, start fresh
+    if (lastWasResult && '0123456789.'.includes(ch)) {
+      current = '';
+    }
+    lastWasResult = false;
+    current += ch;
+    expressionEl.textContent = current.replace(/\*/g, '×').replace(/\//g, '÷');
+    updateDisplay(current);
+  }
+
+  function clearAll() {
+    current = '';
+    lastWasResult = false;
+    expressionEl.textContent = '';
+    updateDisplay('0');
+  }
+
+  function backspace() {
+    if (lastWasResult) { clearAll(); return; }
+    current = current.slice(0, -1);
+    expressionEl.textContent = current.replace(/\*/g, '×').replace(/\//g, '÷');
+    updateDisplay(current || '0');
+  }
+
+  function calculate() {
+    if (!current) return;
+    try {
+      expressionEl.textContent = current.replace(/\*/g, '×').replace(/\//g, '÷') + ' =';
+      let answer = Function('"use strict"; return (' + current + ')')();
+      // Handle floating point
+      answer = parseFloat(answer.toFixed(10));
+      updateDisplay(answer);
+      current = String(answer);
+      lastWasResult = true;
+    } catch (e) {
+      updateDisplay('Error');
+      current = '';
+      lastWasResult = false;
+    }
+  }
+
+  // Keyboard support
+  document.addEventListener('keydown', (e) => {
+    if ('0123456789.+-*/%'.includes(e.key)) inputChar(e.key);
+    else if (e.key === 'Enter' || e.key === '=') calculate();
+    else if (e.key === 'Backspace') backspace();
+    else if (e.key === 'Escape') clearAll();
+  });
+</script>
+
+</body>
+</html>
