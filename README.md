@@ -1,4 +1,4 @@
-# Calculator — CodeAlpha Internship
+# Calculator 
 
 A simple and responsive calculator built using HTML, CSS, and JavaScript.
 
@@ -19,6 +19,3 @@ A simple and responsive calculator built using HTML, CSS, and JavaScript.
 1. Clone the repository
 2. Open index.html in any browser
 3. Start calculating!
-
-## Internship
-This project was built as part of the CodeAlpha Frontend Development Internship.
